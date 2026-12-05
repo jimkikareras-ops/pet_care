@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pet.Care</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        background: #09051b;
+      }
+      .glass {
+        background: rgba(20, 11, 45, 0.78);
+        backdrop-filter: blur(14px);
+      }
+      .glow:hover {
+        box-shadow: 0 0 28px rgba(139, 44, 255, 0.35);
+      }
+    </style>
+  </head>
+
+  <body class="text-white">
+    <style>
+      .card {
+        transition: all 0.3s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 12px 30px rgba(255, 255, 255, 0.15);
+      }
+
+      .btn {
+        transition: all 0.3s ease;
+      }
+
+      .btn:hover {
+        transform: scale(1.05);
+      }
+
+      .nav-link {
+        transition: all 0.3s ease;
+      }
+
+      .nav-link:hover {
+        color: #ffc107 !important;
+        transform: translateY(-2px);
+      }
+
+      .card img {
+        transition: transform 0.4s ease;
+      }
+
+      .card:hover img {
+        transform: scale(1.04);
+      }
+    </style>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-black sticky-top">
+      <div class="container-fluid px-4 px-lg-5">
+        <a class="navbar-brand fw-bold fs-2 mb-0" href="index.html">
+          🐾 Pet.<span class="text-info">Care</span>
+        </a>
+
+        <div class="d-flex align-items-center gap-2 order-lg-last">
+          <!-- Cart button (mobil uchun ham ko'rinadi) -->
+          <button
+            class="btn btn-outline-info rounded-pill position-relative px-3 d-lg-none"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#cartPanel"
+            aria-label="Savat"
+          >
+            🛒
+            <span
+              class="badge rounded-pill bg-warning text-dark cart-badge cartCount"
+              >0</span
+            >
+          </button>
+
+          <button
+            class="navbar-toggler border-0"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainMenu"
+            aria-controls="mainMenu"
+            aria-expanded="false"
+            aria-label="Menyuni ochish"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+
+        <div class="collapse navbar-collapse" id="mainMenu">
+          <div
+            class="d-flex flex-column flex-lg-row align-items-lg-center gap-3 gap-lg-4 ms-auto py-3 py-lg-0"
+          >
+            <a href="index.html" class="nav-link text-white">Bosh sahifa</a>
+            <a href="about.html" class="nav-link text-white">Biz haqimizda</a>
+            <a href="services.html" class="nav-link text-white">Xizmatlar</a>
+            <a href="shop.html" class="nav-link text-info fw-semibold"
+              >Do‘kon</a
+            >
+
+            <button
+              class="btn btn-outline-info rounded-pill position-relative px-3 d-none d-lg-inline-block"
+              data-bs-toggle="offcanvas"
+              data-bs-target="#cartPanel"
+              aria-label="Savat"
+            >
+              🛒 Savat
+              <span
+                class="badge rounded-pill bg-warning text-dark cart-badge cartCount"
+                >0</span
+              >
+            </button>
+
+            <a
+              href="about.html#contact"
+              class="btn rounded-pill px-4 py-3 fw-bold text-white"
+              style="background-color: #791cff; border: none"
+            >
+              Bog‘lanish
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <section class="container py-5">
+        <div class="row align-items-center g-5 py-lg-5">
+          <div class="col-lg-6">
+            <span
+              class="badge rounded-pill bg-primary bg-opacity-25 text-info border border-primary px-4 py-3"
+            >
+              ✨ Uy hayvonlari uchun mehrli maskan
+            </span>
+
+            <h1 class="display-2 fw-bold mt-4">
+              Pet<span class="text-info">.Care</span><br />
+              Ularning baxti —<br />
+              <span class="text-info">bizning vazifamiz!</span>
+            </h1>
+
+            <p class="lead text-secondary mt-4">
+              Sevimli do‘stlaringiz uchun professional parvarish, sog‘liq va
+              mehr. Har bir jonivor eng yaxshi g‘amxo‘rlikka loyiq.
+            </p>
+
+            <div class="d-flex flex-wrap gap-3 mt-4">
+              <a
+                href="services.html"
+                class="btn btn-info btn-lg rounded-pill px-4 fw-bold"
+              >
+                Xizmatlarni ko‘rish →
+              </a>
+
+              <a
+                href="about.html"
+                class="btn btn-outline-info btn-lg rounded-pill px-4"
+              >
+                Biz haqimizda
+              </a>
+            </div>
+
+            <div class="row mt-5 g-3">
+              <div class="col-4">
+                <div class="border-start border-info border-3 ps-3">
+                  <h3 class="text-info fw-bold">10K+</h3>
+                  <small class="text-secondary">Baxtli mijozlar</small>
+                </div>
+              </div>
+
+              <div class="col-4">
+                <div class="border-start border-info border-3 ps-3">
+                  <h3 class="text-info fw-bold">98%</h3>
+                  <small class="text-secondary">Mamnunlik</small>
+                </div>
+              </div>
+
+              <div class="col-4">
+                <div class="border-start border-info border-3 ps-3">
+                  <h3 class="text-info fw-bold">5.0</h3>
+                  <small class="text-secondary">Yuqori baho</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="position-relative">
+              <img
+                src="./images/image.png"
+                alt="It va mushuk"
+                class="img-fluid rounded-5 shadow-lg w-100"
+              />
+
+              <div
+                class="position-absolute bottom-0 start-0 m-3 bg-dark bg-opacity-75 rounded-4 p-3 border border-secondary"
+              >
+                <h6 class="text-info mb-1">🐾 Pet.Care</h6>
+                <small class="text-white">Mehr va g‘amxo‘rlik</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SERVICES -->
+      <section class="container py-5">
+        <div class="text-center mb-5">
+          <p class="text-info fw-bold text-uppercase">Nima taklif qilamiz?</p>
+
+          <h2 class="display-5 fw-bold">
+            Sizga kerakli barcha
+            <span class="text-info">xizmatlar</span>
+          </h2>
+
+          <p class="text-secondary mt-3">
+            Uy hayvoningiz uchun bir joyda qulay va ishonchli xizmatlar.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <!-- CARD 1 -->
+          <div class="col-sm-6 col-lg-3">
+            <a
+              href="services.html"
+              class="card bg-black bg-opacity-25 border-secondary text-white text-decoration-none h-100 shadow"
+            >
+              <img
+                src="./images/image copy 5.png"
+                class="card-img-top object-fit-cover"
+                height="210"
+                alt="Veterinar"
+              />
+
+              <div class="card-body p-4">
+                <span class="badge bg-primary bg-opacity-25 text-info mb-3"
+                  >01</span
+                >
+                <h5 class="card-title fw-bold">Veterinar xizmati</h5>
+                <p class="card-text text-secondary">
+                  Sog‘liq va muntazam tekshiruv.
+                </p>
+                <span class="text-info fw-bold">Batafsil →</span>
+              </div>
+            </a>
+          </div>
+
+          <div class="col-sm-6 col-lg-3">
+            <a
+              href="services.html"
+              class="card bg-black bg-opacity-25 border-secondary text-white text-decoration-none h-100 shadow"
+            >
+              <img
+                src="./images/image copy 4.png"
+                class="card-img-top object-fit-cover"
+                height="210"
+                alt="Parvarish"
+              />
+
+              <div class="card-body p-4">
+                <span class="badge bg-primary bg-opacity-25 text-info mb-3"
+                  >02</span
+                >
+                <h5 class="card-title fw-bold">Parvarish</h5>
+                <p class="card-text text-secondary">
+                  Tozalash va jun parvarishi.
+                </p>
+                <span class="text-info fw-bold">Batafsil →</span>
+              </div>
+            </a>
+          </div>
+
+          <div class="col-sm-6 col-lg-3">
+            <a
+              href="shop.html"
+              class="card bg-black bg-opacity-25 border-secondary text-white text-decoration-none h-100 shadow"
+            >
+              <img
+                src="./images/image copy 2.png"
+                class="card-img-top object-fit-cover"
+                height="210"
+                alt="Do‘kon"
+              />
+
+              <div class="card-body p-4">
+                <span class="badge bg-primary bg-opacity-25 text-info mb-3"
+                  >03</span
+                >
+                <h5 class="card-title fw-bold">Do‘kon</h5>
+                <p class="card-text text-secondary">
+                  Ozuqa va foydali mahsulotlar.
+                </p>
+                <span class="text-info fw-bold">Batafsil →</span>
+              </div>
+            </a>
+          </div>
+
+          <div class="col-sm-6 col-lg-3">
+            <a
+              href="services.html"
+              class="card bg-black bg-opacity-25 border-secondary text-white text-decoration-none h-100 shadow"
+            >
+              <img
+                src="./images/image copy 3.png"
+                class="card-img-top object-fit-cover"
+                height="210"
+                alt="Mehmonxona"
+              />
+
+              <div class="card-body p-4">
+                <span class="badge bg-primary bg-opacity-25 text-info mb-3"
+                  >04</span
+                >
+                <h5 class="card-title fw-bold">Mehmonxona</h5>
+                <p class="card-text text-secondary">
+                  Ishonchli vaqtinchalik parvarish.
+                </p>
+                <span class="text-info fw-bold">Batafsil →</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="container py-5">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <div
+              class="card bg-black bg-opacity-25 border-secondary shadow-lg p-3 rounded-5"
+            >
+              <img
+                src="./images/image copy.png"
+                class="img-fluid rounded-4"
+                alt="Mehr bilan parvarish"
+              />
+
+              <div class="card-body">
+                <p class="text-info fw-bold">Mehr bilan parvarish</p>
+                <h2 class="fw-bold">Ular oilamizning bir bo‘lagi</h2>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <p class="text-info fw-bold">NEGA PET.CARE?</p>
+
+            <h2 class="display-5 fw-bold">
+              Ishonchli parvarish —
+              <span class="text-info">xotirjam hayot</span>
+            </h2>
+
+            <p class="text-secondary mt-4">
+              Biz har bir uy hayvoniga alohida e’tibor beramiz. Ularning
+              sog‘ligi va qulayligi biz uchun muhim.
+            </p>
+
+            <ul class="list-group list-group-flush mt-4">
+              <li
+                class="list-group-item bg-transparent text-white border-secondary py-3"
+              >
+                <span class="text-info me-2">✓</span>
+                E’tiborli va mehribon jamoa
+              </li>
+
+              <li
+                class="list-group-item bg-transparent text-white border-secondary py-3"
+              >
+                <span class="text-info me-2">✓</span>
+                Toza va qulay muhit
+              </li>
+
+              <li
+                class="list-group-item bg-transparent text-white border-secondary py-3"
+              >
+                <span class="text-info me-2">✓</span>
+                Har bir jonivorga individual yondashuv
+              </li>
+            </ul>
+
+            <a
+              href="about.html"
+              class="btn btn-outline-info rounded-pill px-4 mt-4"
+            >
+              Biz haqimizda ko‘proq →
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section class="container py-5">
+      <div
+        class="bg-primary bg-opacity-25 border border-primary rounded-5 p-4 p-md-5 text-center shadow-lg"
+      >
+        <p class="text-info fw-bold">BIZ BILAN BOG‘LANING</p>
+
+        <h2 class="display-5 fw-bold">Uy hayvoningizga mehr ulashing!</h2>
+
+        <p class="text-secondary mt-3">
+          Savollaringiz bormi? Biz sizga yordam berishga tayyormiz.
+        </p>
+
+        <a
+          href="about.html#contact"
+          class="btn btn-info btn-lg rounded-pill px-5 mt-3"
+        >
+          Aloqa uchun →
+        </a>
+      </div>
+    </section>
+
+    <footer class="bg-black mt-5 border-top border-secondary">
+      <div class="container py-5">
+        <div class="row g-5">
+          <div class="col-sm-6 col-lg-3">
+            <a
+              href="index.html"
+              class="fs-3 fw-bold text-white text-decoration-none"
+            >
+              🐾 Pet<span class="text-info">.Care</span>
+            </a>
+
+            <p class="text-secondary mt-3">
+              Sevimli uy hayvonlaringiz uchun g‘amxo‘rlik, sifatli xizmat va
+              mehr.
+            </p>
+
+            <div class="d-flex gap-2 mt-4">
+              <a href="#" class="btn btn-outline-info rounded-circle">◎</a>
+              <a href="#" class="btn btn-outline-info rounded-circle">➤</a>
+              <a href="#" class="btn btn-outline-info rounded-circle">f</a>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-3">
+            <h5 class="fw-bold">Tezkor havolalar</h5>
+
+            <ul class="list-unstyled mt-4">
+              <li class="mb-3">
+                <a
+                  href="index.html"
+                  class="link-secondary text-decoration-none"
+                >
+                  Bosh sahifa
+                </a>
+              </li>
+
+              <li class="mb-3">
+                <a
+                  href="services.html"
+                  class="link-secondary text-decoration-none"
+                >
+                  Xizmatlar
+                </a>
+              </li>
+
+              <li class="mb-3">
+                <a
+                  href="about.html"
+                  class="link-secondary text-decoration-none"
+                >
+                  Biz haqimizda
+                </a>
+              </li>
+
+              <li class="mb-3">
+                <a href="shop.html" class="link-secondary text-decoration-none">
+                  Do‘kon
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="col-sm-6 col-lg-3">
+            <h5 class="fw-bold">Xizmatlarimiz</h5>
+
+            <ul class="list-unstyled text-secondary mt-4">
+              <li class="mb-3">Veterinar ko‘rigi</li>
+              <li class="mb-3">Yuvish va parvarish</li>
+              <li class="mb-3">Uy hayvonlari mehmonxonasi</li>
+              <li class="mb-3">Parvarish maslahatlari</li>
+            </ul>
+          </div>
+
+          <div class="col-sm-6 col-lg-3">
+            <h5 class="fw-bold">Aloqa ma’lumotlari</h5>
+
+            <ul class="list-unstyled text-secondary mt-4">
+              <li class="mb-3">📍 Toshkent, O‘zbekiston</li>
+              <li class="mb-3">☎ +998 90 123 45 67</li>
+              <li class="mb-3">✉ info@pet.care</li>
+              <li class="mb-3">🕘 Du–Sha: 09:00–18:00</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-top border-secondary text-center py-4">
+        <small class="text-secondary">
+          © 2026 Pet.Care. Barcha huquqlar himoyalangan.
+        </small>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

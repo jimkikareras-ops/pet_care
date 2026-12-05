@@ -1,0 +1,890 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pet.Care | Do‘kon</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        background: #09051b;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      .glass {
+        background: rgba(20, 11, 45, 0.78);
+        backdrop-filter: blur(14px);
+      }
+      .glow:hover {
+        box-shadow: 0 0 28px rgba(139, 44, 255, 0.35);
+      }
+
+      .card {
+        transition: all 0 0.3s ease;
+      }
+      .card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 12px 30px rgba(255, 255, 255, 0.15);
+      }
+      .btn {
+        transition: all 0.3s ease;
+      }
+      .btn:hover {
+        transform: scale(1.05);
+      }
+      .nav-link {
+        transition: all 0.3s ease;
+      }
+      .nav-link:hover {
+        color: #ffc107 !important;
+        transform: translateY(-2px);
+      }
+      .card img {
+        transition: transform 0.4s ease;
+      }
+      .card:hover img {
+        transform: scale(1.04);
+      }
+
+      /* Product cards */
+      .product-card {
+        background: rgba(20, 11, 45, 0.78);
+        backdrop-filter: blur(14px);
+        border: 1px solid rgba(139, 44, 255, 0.35);
+        overflow: hidden;
+      }
+      .product-img-wrap {
+        height: 200px;
+        overflow: hidden;
+        position: relative;
+        background: linear-gradient(135deg, #2a0f5c, #100821);
+      }
+      .product-img-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .product-fallback {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4.5rem;
+      }
+      .badge-corner {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+      }
+
+      .filter-btn.active {
+        background-color: #0dcaf0;
+        color: #000;
+        border-color: #0dcaf0;
+      }
+
+      /* Forms */
+      .form-control,
+      .form-select {
+        background-color: #09051b;
+        border: 1px solid #3b1d7a;
+        color: #fff;
+      }
+      .form-control:focus,
+      .form-select:focus {
+        background-color: #09051b;
+        color: #fff;
+        border-color: #0dcaf0;
+        box-shadow: 0 0 0 0.2rem rgba(13, 202, 240, 0.2);
+      }
+      .form-control::placeholder {
+        color: #6c757d;
+      }
+      .form-select option {
+        background: #09051b;
+        color: #fff;
+      }
+
+      /* Cart, modal */
+      .offcanvas {
+        background: #120a28;
+        border-left: 1px solid #3b1d7a;
+      }
+      .modal-content {
+        background: #120a28;
+        border: 1px solid #3b1d7a;
+      }
+      .cart-item {
+        border: 1px solid rgba(139, 44, 255, 0.35);
+        background: rgba(20, 11, 45, 0.78);
+      }
+      .cart-thumb {
+        width: 64px;
+        height: 64px;
+        border-radius: 14px;
+        overflow: hidden;
+        position: relative;
+        flex-shrink: 0;
+        background: linear-gradient(135deg, #2a0f5c, #100821);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+      }
+      .cart-thumb img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .qty-btn {
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        line-height: 1;
+      }
+      .cart-badge {
+        position: absolute;
+        top: -6px;
+        right: -6px;
+      }
+
+      .footer-link {
+        color: #adb5bd;
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+      .footer-link:hover {
+        color: #0dcaf0;
+      }
+    </style>
+  </head>
+
+  <body class="text-white">
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-black sticky-top">
+      <div class="container-fluid px-4 px-lg-5">
+        <a class="navbar-brand fw-bold fs-2 mb-0" href="index.html">
+          🐾 Pet.<span class="text-info">Care</span>
+        </a>
+
+        <div class="d-flex align-items-center gap-2 order-lg-last">
+          <!-- Cart button (mobil uchun ham ko'rinadi) -->
+          <button
+            class="btn btn-outline-info rounded-pill position-relative px-3 d-lg-none"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#cartPanel"
+            aria-label="Savat"
+          >
+            🛒
+            <span
+              class="badge rounded-pill bg-warning text-dark cart-badge cartCount"
+              >0</span
+            >
+          </button>
+
+          <button
+            class="navbar-toggler border-0"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainMenu"
+            aria-controls="mainMenu"
+            aria-expanded="false"
+            aria-label="Menyuni ochish"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+
+        <div class="collapse navbar-collapse" id="mainMenu">
+          <div
+            class="d-flex flex-column flex-lg-row align-items-lg-center gap-3 gap-lg-4 ms-auto py-3 py-lg-0"
+          >
+            <a href="index.html" class="nav-link text-white">Bosh sahifa</a>
+            <a href="about.html" class="nav-link text-white">Biz haqimizda</a>
+            <a href="services.html" class="nav-link text-white">Xizmatlar</a>
+            <a href="shop.html" class="nav-link text-info fw-semibold"
+              >Do‘kon</a
+            >
+
+            <button
+              class="btn btn-outline-info rounded-pill position-relative px-3 d-none d-lg-inline-block"
+              data-bs-toggle="offcanvas"
+              data-bs-target="#cartPanel"
+              aria-label="Savat"
+            >
+              🛒 Savat
+              <span
+                class="badge rounded-pill bg-warning text-dark cart-badge cartCount"
+                >0</span
+              >
+            </button>
+
+            <a
+              href="about.html#contact"
+              class="btn rounded-pill px-4 py-3 fw-bold text-white"
+              style="background-color: #791cff; border: none"
+            >
+              Bog‘lanish
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <!-- HERO -->
+      <section class="container pt-5 pb-3">
+        <div class="row align-items-end g-4 py-lg-4">
+          <div class="col-lg-8">
+            <span
+              class="badge rounded-pill bg-primary bg-opacity-25 text-info border border-primary px-4 py-3"
+            >
+              🛍️ Pet do‘kon
+            </span>
+            <h1 class="display-4 fw-bold mt-4">
+              Sevimli do‘stingiz uchun<br />
+              <span class="text-info">foydali mahsulotlar</span>
+            </h1>
+            <p class="lead text-secondary mt-3">
+              Kundalik parvarish va quvonch uchun kerakli mahsulotlar.
+            </p>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="row g-3">
+              <div class="col-6">
+                <div class="border-start border-info border-3 ps-3">
+                  <h3 class="text-info fw-bold" id="statCount">0</h3>
+                  <small class="text-secondary">Mahsulot</small>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="border-start border-info border-3 ps-3">
+                  <h3 class="text-info fw-bold">1 kun</h3>
+                  <small class="text-secondary">Yetkazib berish</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEARCH + FILTER -->
+      <section class="container py-4">
+        <div class="row g-3 align-items-center">
+          <div class="col-lg-4">
+            <input
+              id="searchInput"
+              type="search"
+              class="form-control form-control-lg rounded-pill px-4"
+              placeholder="🔍 Mahsulot qidiring..."
+            />
+          </div>
+          <div class="col-lg-8">
+            <div
+              class="d-flex flex-wrap gap-2 justify-content-lg-end"
+              id="filters"
+            >
+              <button
+                class="btn btn-outline-info rounded-pill filter-btn active"
+                data-cat="all"
+              >
+                Hammasi
+              </button>
+              <button
+                class="btn btn-outline-info rounded-pill filter-btn"
+                data-cat="yem"
+              >
+                🍖 Yem
+              </button>
+              <button
+                class="btn btn-outline-info rounded-pill filter-btn"
+                data-cat="oyinchoq"
+              >
+                🎾 O‘yinchoq
+              </button>
+              <button
+                class="btn btn-outline-info rounded-pill filter-btn"
+                data-cat="yegulik"
+              >
+                🦴 Yegulik
+              </button>
+              <button
+                class="btn btn-outline-info rounded-pill filter-btn"
+                data-cat="parvarish"
+              >
+                🧴 Parvarish
+              </button>
+              <button
+                class="btn btn-outline-info rounded-pill filter-btn"
+                data-cat="aksessuar"
+              >
+                🎀 Aksessuar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="d-flex flex-wrap gap-3 justify-content-between align-items-center mt-3"
+        >
+          <small class="text-secondary" id="resultInfo"></small>
+          <select id="sortSelect" class="form-select w-auto rounded-pill px-4">
+            <option value="default">Saralash: standart</option>
+            <option value="asc">Narx: arzondan qimmatga</option>
+            <option value="desc">Narx: qimmatdan arzonga</option>
+            <option value="name">Nomi bo‘yicha (A–Z)</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- PRODUCTS -->
+      <section class="container pb-5">
+        <div class="row g-4" id="productGrid"></div>
+        <div id="emptyState" class="text-center text-secondary py-5 d-none">
+          <div class="display-1">🐾</div>
+          <p class="mt-3">
+            Hech narsa topilmadi. Boshqa so‘z bilan urinib ko‘ring.
+          </p>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="container py-4">
+        <div
+          class="glass glow rounded-5 border border-secondary border-opacity-50 p-4 p-md-5 d-md-flex align-items-center justify-content-between"
+        >
+          <div>
+            <h2 class="fw-bold">
+              Mahsulot tanlashda <span class="text-info">yordam kerakmi?</span>
+            </h2>
+            <p class="text-secondary mb-0 mt-2">
+              Biz bilan bog‘laning — maslahat beramiz.
+            </p>
+          </div>
+
+          <a
+            href="about.html#contact"
+            class="btn btn-info btn-lg rounded-pill px-4 fw-bold mt-4 mt-md-0"
+          >
+            Maslahat olish →
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- CART OFFCANVAS -->
+    <div
+      class="offcanvas offcanvas-end text-white"
+      tabindex="-1"
+      id="cartPanel"
+      aria-labelledby="cartTitle"
+    >
+      <div
+        class="offcanvas-header border-bottom border-secondary border-opacity-25"
+      >
+        <h4 class="offcanvas-title fw-bold" id="cartTitle">
+          🛒 Sizning <span class="text-info">savatingiz</span>
+        </h4>
+        <button
+          type="button"
+          class="btn-close btn-close-white"
+          data-bs-dismiss="offcanvas"
+          aria-label="Yopish"
+        ></button>
+      </div>
+
+      <div class="offcanvas-body d-flex flex-column">
+        <div
+          id="cartItems"
+          class="d-grid gap-3 flex-grow-1 align-content-start"
+        ></div>
+
+        <div id="cartEmpty" class="text-center text-secondary my-auto">
+          <div class="display-1">🛒</div>
+          <p class="mt-3">Savat hozircha bo‘sh.</p>
+        </div>
+
+        <div
+          id="cartFooter"
+          class="border-top border-secondary border-opacity-25 pt-3 mt-3 d-none"
+        >
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="text-secondary">Jami:</span>
+            <h4 class="text-info fw-bold mb-0" id="cartTotal">0 so‘m</h4>
+          </div>
+          <div class="d-grid gap-2">
+            <button
+              class="btn btn-info btn-lg rounded-pill fw-bold"
+              id="checkoutBtn"
+            >
+              Buyurtma berish →
+            </button>
+            <button
+              class="btn btn-outline-secondary rounded-pill"
+              id="clearCart"
+            >
+              Savatni tozalash
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHECKOUT MODAL -->
+    <div class="modal fade" id="checkoutModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-5 text-white">
+          <div class="modal-header border-0 pb-0">
+            <h4 class="modal-title fw-bold">
+              📦 Buyurtmani <span class="text-info">rasmiylashtirish</span>
+            </h4>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+              aria-label="Yopish"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <form id="checkoutForm" class="d-grid gap-3">
+              <div
+                class="rounded-4 border border-info border-opacity-50 p-3 text-center"
+              >
+                <small class="text-secondary">To‘lov summasi</small>
+                <h4 class="text-info fw-bold mb-0" id="checkoutTotal">
+                  0 so‘m
+                </h4>
+              </div>
+              <input
+                id="coName"
+                required
+                class="form-control form-control-lg rounded-4"
+                placeholder="Ismingiz"
+              />
+              <input
+                id="coPhone"
+                required
+                type="tel"
+                class="form-control form-control-lg rounded-4"
+                placeholder="Telefon: +998 90 123 45 67"
+              />
+              <input
+                id="coAddress"
+                required
+                class="form-control form-control-lg rounded-4"
+                placeholder="Yetkazib berish manzili"
+              />
+              <select id="coPay" class="form-select form-select-lg rounded-4">
+                <option>💵 Naqd pul</option>
+                <option>💳 Plastik karta</option>
+                <option>📱 Click / Payme</option>
+              </select>
+              <button
+                type="submit"
+                class="btn btn-info btn-lg rounded-pill fw-bold"
+              >
+                Tasdiqlash →
+              </button>
+            </form>
+
+            <div id="checkoutSuccess" class="text-center py-4 d-none">
+              <div class="display-1">✅</div>
+              <h4 class="fw-bold text-info mt-3">Rahmat!</h4>
+              <p class="text-secondary mb-0" id="checkoutSuccessText"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+      <div
+        id="toast"
+        class="toast align-items-center text-bg-info border-0"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        <div class="d-flex">
+          <div class="toast-body fw-semibold" id="toastText"></div>
+          <button
+            type="button"
+            class="btn-close me-2 m-auto"
+            data-bs-dismiss="toast"
+            aria-label="Yopish"
+          ></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="mt-5 bg-black border-top border-secondary border-opacity-25">
+      <div class="container py-5">
+        <div class="row g-5">
+          <div class="col-sm-6 col-lg-3">
+            <h2 class="fw-bold fs-3">
+              🐾 Pet.<span class="text-info">Care</span>
+            </h2>
+            <p class="small text-secondary mt-3">
+              Sevimli uy hayvonlaringiz uchun g‘amxo‘rlik, sifatli xizmat va
+              mehr.
+            </p>
+          </div>
+
+          <div class="col-sm-6 col-lg-3">
+            <h3 class="h6 fw-bold">Tezkor havolalar</h3>
+            <ul class="list-unstyled small mt-3 d-grid gap-2">
+              <li><a href="index.html" class="footer-link">Bosh sahifa</a></li>
+              <li>
+                <a href="about.html" class="footer-link">Biz haqimizda</a>
+              </li>
+              <li><a href="services.html" class="footer-link">Xizmatlar</a></li>
+              <li><a href="shop.html" class="footer-link">Do‘kon</a></li>
+            </ul>
+          </div>
+
+          <div class="col-sm-6 col-lg-3">
+            <h3 class="h6 fw-bold">Xizmatlarimiz</h3>
+            <ul class="list-unstyled small text-secondary mt-3 d-grid gap-2">
+              <li>Veterinar ko‘rigi</li>
+              <li>Yuvish va parvarish</li>
+              <li>Pet mehmonxona</li>
+              <li>Parvarish maslahatlari</li>
+            </ul>
+          </div>
+
+          <div class="col-sm-6 col-lg-3">
+            <h3 class="h6 fw-bold">Aloqa</h3>
+            <ul class="list-unstyled small text-secondary mt-3 d-grid gap-2">
+              <li>📍 Toshkent, O‘zbekiston</li>
+              <li>☎ +998 90 123 45 67</li>
+              <li>✉ info@pet.care</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="border-top border-secondary border-opacity-25 py-3 text-center small text-secondary"
+      >
+        © 2026 Pet.Care. Barcha huquqlar himoyalangan.
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      /* ====== MAHSULOTLAR ======
+         Dastlabki 4 ta mahsulot sizning mavjud rasmlaringizdan foydalanadi.
+         Qolganlari uchun ./images/ ichiga product-5.png ... product-12.png
+         qo'ying. Rasm topilmasa, emoji ko'rinadi.
+         Narxlar namuna — o'zingizniki bilan almashtiring. */
+      const products = [
+        {
+          id: 1,
+          cat: "yem",
+          emoji: "🍖",
+          img: "./images/image copy 7.png",
+          title: "Sifatli yem",
+          desc: "Mushuk va itlar uchun to‘yimli ozuqa.",
+          price: 150000,
+          badge: "Mashhur",
+        },
+        {
+          id: 2,
+          cat: "oyinchoq",
+          emoji: "🎾",
+          img: "./images/image copy 6.png",
+          title: "O‘yinchoqlar",
+          desc: "Faol o‘yinlar uchun to‘plam.",
+          price: 45000,
+          badge: "",
+        },
+        {
+          id: 3,
+          cat: "yegulik",
+          emoji: "🦴",
+          img: "./images/image copy 9.png",
+          title: "Mazali yegulik",
+          desc: "Mukofot va tamaddilar.",
+          price: 35000,
+          badge: "",
+        },
+        {
+          id: 4,
+          cat: "parvarish",
+          emoji: "🧴",
+          img: "./images/image copy 8.png",
+          title: "Parvarish vositalari",
+          desc: "Tozalik va kundalik parvarish.",
+          price: 70000,
+          badge: "",
+        },
+        {
+          id: 5,
+          cat: "yem",
+          emoji: "🐟",
+          img: "./images/product-5.png",
+          title: "Mushuklar uchun konserva",
+          desc: "Baliq va tovuq go‘shtidan tayyorlangan.",
+          price: 18000,
+          badge: "Yangi",
+        },
+        {
+          id: 6,
+          cat: "aksessuar",
+          emoji: "🎀",
+          img: "./images/product-6.png",
+          title: "Bo‘yinbog‘ va yoqa",
+          desc: "Yumshoq va sozlanadigan, turli ranglarda.",
+          price: 55000,
+          badge: "",
+        },
+        {
+          id: 7,
+          cat: "aksessuar",
+          emoji: "🛏️",
+          img: "./images/product-7.png",
+          title: "Yumshoq yotoq",
+          desc: "Mushuk va kichik itlar uchun issiq joy.",
+          price: 220000,
+          badge: "Chegirma",
+        },
+        {
+          id: 8,
+          cat: "oyinchoq",
+          emoji: "🪶",
+          img: "./images/product-8.png",
+          title: "Mushuk uchun ovchi tayoqcha",
+          desc: "Patli o‘yinchoq, faollikni oshiradi.",
+          price: 25000,
+          badge: "",
+        },
+        {
+          id: 9,
+          cat: "yegulik",
+          emoji: "🥓",
+          img: "./images/product-9.png",
+          title: "Tish uchun suyaklar",
+          desc: "Tishlarni tozalaydi, nafasni yangilaydi.",
+          price: 42000,
+          badge: "",
+        },
+        {
+          id: 10,
+          cat: "parvarish",
+          emoji: "🪮",
+          img: "./images/product-10.png",
+          title: "Taroq va cho‘tka",
+          desc: "Jun tarash va tuklarni tozalash uchun.",
+          price: 38000,
+          badge: "",
+        },
+        {
+          id: 11,
+          cat: "aksessuar",
+          emoji: "🧳",
+          img: "./images/product-11.png",
+          title: "Tashish savati",
+          desc: "Safar va veterinarga borish uchun qulay.",
+          price: 310000,
+          badge: "",
+        },
+        {
+          id: 12,
+          cat: "parvarish",
+          emoji: "🧼",
+          img: "./images/product-12.png",
+          title: "Maxsus shampun",
+          desc: "Nozik teri uchun, yoqimli hid bilan.",
+          price: 65000,
+          badge: "Yangi",
+        },
+      ];
+
+      const fmt = (n) => n.toLocaleString("ru-RU") + " so‘m";
+      const $ = (id) => document.getElementById(id);
+
+      /* ====== SAVAT HOLATI ====== */
+      let cart = {}; // { id: qty }
+      try {
+        cart = JSON.parse(localStorage.getItem("petcare_cart") || "{}");
+      } catch (e) {
+        cart = {};
+      }
+      function saveCart() {
+        try {
+          localStorage.setItem("petcare_cart", JSON.stringify(cart));
+        } catch (e) {}
+      }
+
+      /* ====== KARTALAR ====== */
+      let currentCat = "all";
+
+      function renderProducts() {
+        const q = $("searchInput").value.trim().toLowerCase();
+        const sort = $("sortSelect").value;
+
+        let list = products.filter(
+          (p) =>
+            (currentCat === "all" || p.cat === currentCat) &&
+            (p.title + " " + p.desc).toLowerCase().includes(q),
+        );
+
+        if (sort === "asc") list.sort((a, b) => a.price - b.price);
+        if (sort === "desc") list.sort((a, b) => b.price - a.price);
+        if (sort === "name")
+          list.sort((a, b) => a.title.localeCompare(b.title, "uz"));
+
+        $("productGrid").innerHTML = list
+          .map(
+            (p) => `
+          <div class="col-sm-6 col-lg-3">
+            <article class="card product-card glow rounded-5 h-100 text-white">
+              <div class="product-img-wrap">
+                <div class="product-fallback">${p.emoji}</div>
+                <img src="${p.img}" alt="${p.title}" loading="lazy" onerror="this.remove()" />
+                ${p.badge ? `<span class="badge rounded-pill bg-warning text-dark badge-corner px-3 py-2">${p.badge}</span>` : ""}
+              </div>
+              <div class="card-body d-flex flex-column p-4">
+                <h5 class="fw-bold">${p.title}</h5>
+                <p class="text-secondary small">${p.desc}</p>
+                <h5 class="text-info fw-bold mt-auto mb-3">${fmt(p.price)}</h5>
+                <button class="btn btn-info rounded-pill fw-bold w-100" onclick="addToCart(${p.id})">
+                  Savatga qo‘shish
+                </button>
+              </div>
+            </article>
+          </div>`,
+          )
+          .join("");
+
+        $("emptyState").classList.toggle("d-none", list.length > 0);
+        $("resultInfo").textContent = `${list.length} ta mahsulot topildi`;
+      }
+
+      $("filters").addEventListener("click", (e) => {
+        const btn = e.target.closest(".filter-btn");
+        if (!btn) return;
+        document
+          .querySelectorAll(".filter-btn")
+          .forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCat = btn.dataset.cat;
+        renderProducts();
+      });
+      $("searchInput").addEventListener("input", renderProducts);
+      $("sortSelect").addEventListener("change", renderProducts);
+
+      /* ====== SAVAT ====== */
+      const toast = new bootstrap.Toast($("toast"), { delay: 1800 });
+      function showToast(text) {
+        $("toastText").textContent = text;
+        toast.show();
+      }
+
+      function cartTotal() {
+        return Object.entries(cart).reduce((sum, [id, qty]) => {
+          const p = products.find((x) => x.id == id);
+          return sum + (p ? p.price * qty : 0);
+        }, 0);
+      }
+
+      function renderCart() {
+        const entries = Object.entries(cart).filter(([id]) =>
+          products.some((p) => p.id == id),
+        );
+        const count = entries.reduce((s, [, q]) => s + q, 0);
+
+        document
+          .querySelectorAll(".cartCount")
+          .forEach((el) => (el.textContent = count));
+        $("cartEmpty").classList.toggle("d-none", entries.length > 0);
+        $("cartFooter").classList.toggle("d-none", entries.length === 0);
+
+        $("cartItems").innerHTML = entries
+          .map(([id, qty]) => {
+            const p = products.find((x) => x.id == id);
+            return `
+            <div class="cart-item rounded-4 p-3 d-flex gap-3 align-items-center">
+              <div class="cart-thumb">${p.emoji}<img src="${p.img}" alt="" onerror="this.remove()" /></div>
+              <div class="flex-grow-1">
+                <h6 class="fw-bold mb-1">${p.title}</h6>
+                <small class="text-info">${fmt(p.price * qty)}</small>
+                <div class="d-flex align-items-center gap-2 mt-2">
+                  <button class="btn btn-outline-info btn-sm rounded-circle qty-btn" onclick="changeQty(${p.id}, -1)" aria-label="Kamaytirish">−</button>
+                  <span class="fw-bold">${qty}</span>
+                  <button class="btn btn-outline-info btn-sm rounded-circle qty-btn" onclick="changeQty(${p.id}, 1)" aria-label="Ko'paytirish">+</button>
+                </div>
+              </div>
+              <button class="btn btn-sm text-danger" onclick="removeItem(${p.id})" aria-label="O'chirish">🗑️</button>
+            </div>`;
+          })
+          .join("");
+
+        $("cartTotal").textContent = fmt(cartTotal());
+        saveCart();
+      }
+
+      function addToCart(id) {
+        cart[id] = (cart[id] || 0) + 1;
+        renderCart();
+        const p = products.find((x) => x.id === id);
+        showToast(`“${p.title}” savatga qo‘shildi!`);
+      }
+      function changeQty(id, d) {
+        cart[id] = (cart[id] || 0) + d;
+        if (cart[id] <= 0) delete cart[id];
+        renderCart();
+      }
+      function removeItem(id) {
+        delete cart[id];
+        renderCart();
+      }
+      $("clearCart").addEventListener("click", () => {
+        cart = {};
+        renderCart();
+      });
+
+      /* ====== BUYURTMA ====== */
+      const checkoutModal = new bootstrap.Modal($("checkoutModal"));
+      const cartPanel = $("cartPanel");
+
+      $("checkoutBtn").addEventListener("click", () => {
+        $("checkoutTotal").textContent = fmt(cartTotal());
+        $("checkoutForm").classList.remove("d-none");
+        $("checkoutSuccess").classList.add("d-none");
+        bootstrap.Offcanvas.getOrCreateInstance(cartPanel).hide();
+        checkoutModal.show();
+      });
+
+      $("checkoutForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = $("coName").value;
+        const total = fmt(cartTotal());
+        $("checkoutSuccessText").textContent =
+          `${name}, buyurtmangiz (${total}) qabul qilindi. Tez orada siz bilan bog‘lanamiz.`;
+        $("checkoutForm").classList.add("d-none");
+        $("checkoutSuccess").classList.remove("d-none");
+        cart = {};
+        renderCart();
+        e.target.reset();
+      });
+
+      $("statCount").textContent = products.length;
+      renderProducts();
+      renderCart();
+    </script>
+  </body>
+</html>
